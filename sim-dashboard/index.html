@@ -197,8 +197,11 @@ function renderCurrentHold(prefix, cur){
   const el = document.getElementById('cur-'+prefix);
   if(!cur) { el.innerHTML=''; return; }
   const labels = {5:'Top5', 10:'Top10', 99999:'全池'};
-  let html = `<h2>当前持仓 · 最新一期（${cur.date} 建仓 · 在途未平仓）</h2>`
-    + `<div class="sub" style="margin:0 0 10px">以下为最新一期选股（${cur.date} 周四收盘建仓），计划持有至下周四再平衡；`
+  const WD = ['周日','周一','周二','周三','周四','周五','周六'];
+  const wd = WD[new Date(cur.date + 'T00:00:00').getDay()];
+  const fb = wd==='周四' ? '' : '（本周四休市，建仓日按规则回落至此交易日）';
+  let html = `<h2>当前持仓 · 最新一期（${cur.date} ${wd}收盘建仓 · 在途未平仓）</h2>`
+    + `<div class="sub" style="margin:0 0 10px">以下为最新一期选股（${cur.date} ${wd}收盘建仓${fb}），计划持有至下周四再平衡；`
     + `括号内为截至 <b>${cur.asof}</b> 的部分收益（未平仓，非最终业绩，仅反映建仓以来浮盈/浮亏）。</div>`;
   [5,10,99999].forEach(n=>{
     const picks = cur.boards[n] || [];
