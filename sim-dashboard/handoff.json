@@ -1,12 +1,12 @@
 {
   "schema": "us-momentum-chain.handoff/1",
   "stage": "sim_dashboard",
-  "generated_at": "2026-12-02T14:15:27",
+  "generated_at": "2026-12-03T07:06:48",
   "anchor": null,
   "basis": "2026-11-25",
   "current": {
     "buy": "2026-11-25",
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "signal_date": "2026-11-25",
     "top5": [
       "GMAB",
