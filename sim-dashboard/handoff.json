@@ -1,7 +1,7 @@
 {
   "schema": "us-momentum-chain.handoff/1",
   "stage": "sim_dashboard",
-  "generated_at": "2026-12-11T16:04:18",
+  "generated_at": "2026-12-11T16:25:57",
   "anchor": "2026-12-10",
   "basis": "2026-12-10",
   "current": {
