@@ -1,29 +1,29 @@
 {
   "schema": "us-momentum-chain.handoff/1",
   "stage": "sim_dashboard",
-  "generated_at": "2026-12-17T07:07:09",
-  "anchor": null,
-  "basis": "2026-12-10",
+  "generated_at": "2026-12-18T11:59:00",
+  "anchor": "2026-12-17",
+  "basis": "2026-12-17",
   "current": {
+    "buy": "2026-12-17",
+    "asof": "2026-12-17",
+    "signal_date": "2026-12-17",
+    "top5": [
+      "CDNA",
+      "CRCT",
+      "SN",
+      "HNGE",
+      "KNSA"
+    ]
+  },
+  "latest_completed": {
     "buy": "2026-12-10",
-    "asof": "2026-12-16",
-    "signal_date": "2026-12-10",
+    "sell": "2026-12-17",
     "top5": [
       "CDNA",
       "CRCT",
       "GMAB",
       "SN",
-      "KNSA"
-    ]
-  },
-  "latest_completed": {
-    "buy": "2026-12-03",
-    "sell": "2026-12-10",
-    "top5": [
-      "CDNA",
-      "SN",
-      "GMAB",
-      "OKTA",
       "KNSA"
     ]
   },
