@@ -1,12 +1,12 @@
 {
   "schema": "us-momentum-chain.handoff/1",
   "stage": "sim_dashboard",
-  "generated_at": "2026-12-23T07:06:40",
+  "generated_at": "2026-12-24T07:06:36",
   "anchor": null,
   "basis": "2026-12-17",
   "current": {
     "buy": "2026-12-17",
-    "asof": "2026-12-22",
+    "asof": "2026-12-23",
     "signal_date": "2026-12-17",
     "top5": [
       "CDNA",
