@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="data.json?v=1797990658" as="fetch" type="application/json" crossorigin="anonymous">
+<link rel="preload" href="data.json?v=1797991608" as="fetch" type="application/json" crossorigin="anonymous">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -235,7 +235,7 @@
   </div>
   <div class="kpi" id="kpi"></div>
   <div class="sector-rank collapsed" id="sectorRank">
-    <div class="sr-head"><span>🏭 IBD 行业榜单（145 板块 · 官方 RS 排名，点击板块查看成分股）</span>
+    <div class="sr-head"><span>🏭 行业榜单（市值加权，点击行业查看成分股）</span>
       <label class="sr-min">最小样本数<input type="number" id="sr_min" value="2" min="1" step="1"></label>
     </div>
     <div class="sr-list" id="srList"></div>
@@ -460,7 +460,7 @@ function computeKPI(){
     if (v >= 55) return '偏防御';
     return '极度防御';
   }
-  // 最强板块（IBD 官方 RS Rank 第一，主榜口径一致）
+  // 最强板块（市值加权 1M 涨幅最高的行业，与行业榜单排名一致）
   let bestSec = '—', bestRank = null, bestVal = null;
   (_SECTOR || []).forEach(r => {
     if (r.rank != null && (bestRank == null || r.rank < bestRank)) { bestRank = r.rank; bestSec = r.name; bestVal = r.w_1m; }
@@ -470,7 +470,7 @@ function computeKPI(){
     ['站上 MA50', above50 + ' 只 (' + (n ? Math.round(above50 / n * 100) : 0) + '%)'],
     ['🌡️ 大盘温度', dpwdText],
     ['250日新高数', newHighs + ' 只'],
-    ['最强板块 (IBD RS)', bestSec + (bestRank != null ? ' (#' + bestRank + ')' : '')],
+    ['最强板块 (1M)', bestSec + ' (' + (bestVal != null ? (bestVal >= 0 ? '+' : '') + bestVal.toFixed(1) + '%' : '—') + ')'],
   ];
   const kpiEl = document.getElementById('kpi');
   kpiEl.innerHTML = cards.map(([k,v]) =>
@@ -568,7 +568,7 @@ function renderSectorRank(){
     ['RPSYTD','rps_ytd','rps_ytd'],
     ['股数','n','n'],
     ['市值($B)','mcap','mcap'],
-    ['IBD排名','rank','rank'],
+    ['排名(1M)','rank','rank'],
     ['上周','hw1','hw1'],
     ['3M前','hm3','hm3'],
     ['6M前','hm6','hm6'],
@@ -997,7 +997,7 @@ function initSectorOptions() {
     try { initSectorOptions(); computeKPI(); computeSectorRank(); applyFilters(); computeSectorRank(); }
     catch (e) { console.error(e); }
   }
-  loadJSON('data.json?v=1797990658', 25000).then(function(d){
+  loadJSON('data.json?v=1797991608', 25000).then(function(d){
     DATA = d || [];
     _paintMain();
     loadJSON('sector_hist.json', 20000).then(function(h){
@@ -1047,7 +1047,7 @@ function toggleManual(){ var m=document.getElementById('manualModal'); if(m){ m.
 </ul>
 <h3>五、财务与估值（来源：基本面数据源）</h3>
 <ul>
-<li><b>板块</b>：IBD Industry Groups（145 个行业组，2026-12-22 08:35 ET）；行业榜「IBD排名」为 IBD 官方 RS Rank，「当日%」为 IBD 官方日涨幅（与 IBD 排名同日口径），1W/1M/3M/6M/YTD 及 RPS 由本地行情按 IBD 成分股市值加权重算；「上周」「3M前」优先取 IBD 官方历史排名（本地快照不足时回退）；IBD 未收录标的显示 —。</li>
+<li><b>板块</b>：行业分类（Industry Groups）；ETF/债券/SPAC/OTC 常无分类（显示 —）。</li>
 <li><b>PE(TTM)</b>：优先 行情数据源 实时 price_earnings_ttm；缺失则 现价 ÷ EPS(TTM)，随股价实时变动。</li>
 <li><b>PB</b>：现价 ÷ 每股净资产（基本面数据源 bookValue；缺失则 基本面数据源 股东权益÷流通股）。</li>
 <li><b>EPS(年度)</b>：基本面数据源 trailingEps（过去12个月摊薄每股收益）。</li>
