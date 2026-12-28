@@ -1,8 +1,8 @@
 {
   "schema": "us-momentum-chain.handoff/1",
   "stage": "sim_dashboard",
-  "generated_at": "2026-12-25T12:23:44",
-  "anchor": "2026-12-24",
+  "generated_at": "2026-12-28T14:17:39",
+  "anchor": null,
   "basis": "2026-12-24",
   "current": {
     "buy": "2026-12-24",
