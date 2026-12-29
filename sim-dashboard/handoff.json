@@ -1,12 +1,12 @@
 {
   "schema": "us-momentum-chain.handoff/1",
   "stage": "sim_dashboard",
-  "generated_at": "2026-12-29T07:06:51",
+  "generated_at": "2026-12-30T07:06:30",
   "anchor": null,
   "basis": "2026-12-24",
   "current": {
     "buy": "2026-12-24",
-    "asof": "2026-12-28",
+    "asof": "2026-12-29",
     "signal_date": "2026-12-24",
     "top5": [
       "CRCT",
