@@ -1,4 +1,4 @@
-const SW_VERSION = "2027-01-02 00:19:04";
+const SW_VERSION = "2027-01-02 00:34:20";
 const CACHE = 'screener-cache';
 const DATA_RE = [/data\.json/, /sector_hist\.json/];
 const FRESH_MS = 10 * 60 * 1000;
